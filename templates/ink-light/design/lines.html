@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1827">
+  <meta name="dsh-design" content="app 390x844">
+  <title>线路 · VPN</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <div class="statusbar" aria-hidden="true">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3.2" width="3" height="8.8" rx="1"/><rect x="13.8" y=".4" width="3" height="11.6" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.3 4.3a9.6 9.6 0 0 1 13.4 0M3.7 6.6a6 6 0 0 1 8.6 0M6.1 9a2.6 2.6 0 0 1 3.8 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-title"><span class="kicker">ROUTE INDEX</span><h1>线路</h1></div>
+    <button class="icon-button" id="refresh-lines" type="button" aria-label="刷新线路"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-refresh"></use></svg></button>
+  </header>
+
+  <main class="page">
+    <div class="page-intro">
+      <p>选择出口节点。正在连接时切换线路，会自动重连。</p>
+      <span class="count">6 LINES<br>1 DEFAULT</span>
+    </div>
+
+    <label class="searchbox">
+      <svg aria-hidden="true"><use href="icons.svg#i-search"></use></svg>
+      <input type="search" id="line-search" placeholder="搜索线路" aria-label="搜索线路" autocomplete="off">
+    </label>
+
+    <div class="line-list" id="line-list" role="radiogroup" aria-label="线路">
+      <button class="line-row" type="button" role="radio" aria-checked="true" data-line-id="1" data-line-label="香港 01" data-line-flag="HK" data-line-factor="x1" data-search="香港 hk 默认">
+        <span class="flag">HK</span>
+        <span class="line-main"><b>香港 01 <span class="line-count">默认</span></b><small>中继</small></span>
+        <span class="line-factor">x1</span>
+        <span class="line-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="line-row" type="button" role="radio" aria-checked="false" data-line-id="2" data-line-label="日本 01" data-line-flag="JP" data-line-factor="x1" data-search="日本 jp 东京">
+        <span class="flag">JP</span>
+        <span class="line-main"><b>日本 01</b><small>中继</small></span>
+        <span class="line-factor">x1</span>
+        <span class="line-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="line-row" type="button" role="radio" aria-checked="false" data-line-id="3" data-line-label="美国 01" data-line-flag="US" data-line-factor="x2" data-search="美国 us 洛杉矶">
+        <span class="flag">US</span>
+        <span class="line-main"><b>美国 01</b><small>中继 · 上游代理</small></span>
+        <span class="line-factor">x2</span>
+        <span class="line-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="line-row" type="button" role="radio" aria-checked="false" data-line-id="4" data-line-label="TikTok 专用" data-line-flag="TK" data-line-factor="x3" data-search="tiktok 专用 视频">
+        <span class="flag service">TK</span>
+        <span class="line-main"><b>TikTok 专用</b><small>中继 · 上游代理</small></span>
+        <span class="line-factor">x3</span>
+        <span class="line-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="line-row" type="button" role="radio" aria-checked="false" data-line-id="5" data-line-label="ChatGPT" data-line-flag="AI" data-line-factor="x3" data-search="chatgpt ai 智能">
+        <span class="flag service">AI</span>
+        <span class="line-main"><b>ChatGPT</b><small>中继 · 上游代理</small></span>
+        <span class="line-factor">x3</span>
+        <span class="line-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="line-row" type="button" role="radio" aria-checked="false" data-line-id="6" data-line-label="游戏加速" data-line-flag="GP" data-line-factor="x2" data-search="游戏 加速 game">
+        <span class="flag service">GP</span>
+        <span class="line-main"><b>游戏加速</b><small>中继</small></span>
+        <span class="line-factor">x2</span>
+        <span class="line-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+    </div>
+    <p class="line-foot">x3 表示按 3 倍流量计费。线路组成为平台返回的信息；页面不编造中继地址。</p>
+  </main>
+
+  <nav class="tabs" aria-label="主导航">
+    <a class="tab" href="index.html"><svg aria-hidden="true"><use href="icons.svg#i-power"></use></svg><span>连接</span></a>
+    <a class="tab" href="lines.html" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#i-lines"></use></svg><span>线路</span></a>
+    <a class="tab" href="plans.html"><svg aria-hidden="true"><use href="icons.svg#i-pass"></use></svg><span>套餐</span></a>
+    <a class="tab" href="account.html"><svg aria-hidden="true"><use href="icons.svg#i-account"></use></svg><span>账户</span></a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
+</body>
+</html>

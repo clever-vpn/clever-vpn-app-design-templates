@@ -1,0 +1,11 @@
+{
+  "screens": {
+    "index.html": { "original": { "kind": "app", "size": "390x844" } },
+    "lines.html": { "original": { "kind": "app", "size": "390x844" } },
+    "plans.html": { "original": { "kind": "app", "size": "390x844" } },
+    "account.html": { "original": { "kind": "app", "size": "390x844" } },
+    "settings.html": { "original": { "kind": "app", "size": "390x844" } }
+  },
+  "devices": ["390x844", "360x640", "430x932"],
+  "format": "dsh-design-studio/page-settings@1"
+}

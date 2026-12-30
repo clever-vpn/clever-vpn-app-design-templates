@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1827">
+  <meta name="dsh-design" content="app 390x844">
+  <title>套餐 · VPN</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <div class="statusbar" aria-hidden="true">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3.2" width="3" height="8.8" rx="1"/><rect x="13.8" y=".4" width="3" height="11.6" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.3 4.3a9.6 9.6 0 0 1 13.4 0M3.7 6.6a6 6 0 0 1 8.6 0M6.1 9a2.6 2.6 0 0 1 3.8 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-title"><span class="kicker">PASS</span><h1>套餐</h1></div>
+    <a class="icon-button" href="account.html" aria-label="账户"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-account"></use></svg></a>
+  </header>
+
+  <main class="page">
+    <div class="plan-intro">
+      <h2>选一张<br><em>通行证</em>。</h2>
+      <p>更长周期，更大流量。续订与升级按当前订阅计算。</p>
+    </div>
+
+    <a class="sub-summary" href="account.html" aria-label="当前订阅">
+      <span class="dot"></span>
+      <span class="who"><b>月付</b> 生效中 · 2027-10-21 到期</span>
+      <span class="price">CURRENT</span>
+    </a>
+
+    <div class="plan-list">
+      <article class="plan" data-buyable="true">
+        <span class="plan-ribbon">续订 8 折</span>
+        <div class="plan-kicker">PERIOD PASS / 01</div>
+        <div class="plan-name"><h3>月付</h3><small>按时长</small></div>
+        <div class="plan-price"><b>¥12</b><span class="per">/ 月</span><s>¥15</s></div>
+        <div class="plan-specs"><span class="spec">每月 100 GB</span><span class="spec">1 台设备</span></div>
+        <p class="plan-note">续订价</p>
+        <button class="plan-cta" type="button" data-plan="p_month">续订 <svg aria-hidden="true"><use href="icons.svg#i-arrow"></use></svg></button>
+      </article>
+
+      <article class="plan featured" data-buyable="true">
+        <span class="plan-ribbon">推荐</span>
+        <div class="plan-kicker">PERIOD PASS / 02</div>
+        <div class="plan-name"><h3>年付</h3><small>按时长</small></div>
+        <div class="plan-price"><b>¥99</b><span class="per">/ 年</span></div>
+        <div class="plan-specs"><span class="spec">每月 300 GB</span><span class="spec">3 台设备</span></div>
+        <p class="plan-note">升级价</p>
+        <button class="plan-cta" type="button" data-plan="p_year">升级到年付 <svg aria-hidden="true"><use href="icons.svg#i-arrow"></use></svg></button>
+      </article>
+
+      <article class="plan" data-buyable="false">
+        <div class="plan-kicker">PERIOD PASS / 03</div>
+        <div class="plan-name"><h3>月付 · 基础</h3><small>按时长</small></div>
+        <div class="plan-price"><b>¥9</b><span class="per">/ 月</span></div>
+        <div class="plan-specs"><span class="spec">每月 50 GB</span><span class="spec">1 台设备</span></div>
+        <p class="plan-note">已有订阅只能续订或升级；降档请等当前订阅到期</p>
+        <button class="plan-cta" type="button" disabled>不可购买</button>
+      </article>
+    </div>
+    <p class="plan-meta">价格、可购买性与 CTA 由套餐接口返回。支付、取消、开通中和支付失败沿用现有流程。</p>
+  </main>
+
+  <nav class="tabs" aria-label="主导航">
+    <a class="tab" href="index.html"><svg aria-hidden="true"><use href="icons.svg#i-power"></use></svg><span>连接</span></a>
+    <a class="tab" href="lines.html"><svg aria-hidden="true"><use href="icons.svg#i-lines"></use></svg><span>线路</span></a>
+    <a class="tab" href="plans.html" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#i-pass"></use></svg><span>套餐</span></a>
+    <a class="tab" href="account.html"><svg aria-hidden="true"><use href="icons.svg#i-account"></use></svg><span>账户</span></a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
+</body>
+</html>

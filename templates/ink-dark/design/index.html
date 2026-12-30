@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1827">
+  <meta name="dsh-design" content="app 390x844">
+  <title>连接 · VPN</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" data-conn="disconnected">
+  <div class="statusbar" aria-hidden="true">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3.2" width="3" height="8.8" rx="1"/><rect x="13.8" y=".4" width="3" height="11.6" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.3 4.3a9.6 9.6 0 0 1 13.4 0M3.7 6.6a6 6 0 0 1 8.6 0M6.1 9a2.6 2.6 0 0 1 3.8 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="VPN 首页">
+      <span class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#i-shield"></use></svg></span>
+      <span class="brandword">VPN <small>APP</small></span>
+    </a>
+    <a class="icon-button" href="settings.html" aria-label="设置"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-settings"></use></svg></a>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="conn-title">
+      <div class="hero-top">
+        <span class="status-chip"><span class="status-dot"></span><span id="status-text">未连接</span></span>
+        <div class="hero-meta">SECURE LINK<br>HKG · BRIDGE</div>
+      </div>
+
+      <div class="dial">
+        <svg class="orbit" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring strong" cx="120" cy="120" r="112"/>
+          <circle class="ring" cx="120" cy="120" r="102"/>
+          <circle class="ticks" cx="120" cy="120" r="94"/>
+          <circle class="arc inner" cx="120" cy="120" r="76"/>
+          <circle class="arc" cx="120" cy="120" r="87" stroke-dasharray="138 409" transform="rotate(-130 120 120)"/>
+          <path class="spoke" d="M120 9v24M120 207v24M9 120h24M207 120h24"/>
+          <circle class="node hot" cx="120" cy="33" r="3.2"/>
+          <circle class="node" cx="198" cy="90" r="3.2"/>
+        </svg>
+        <button class="connect" id="connect" type="button" aria-label="连接">
+          <svg aria-hidden="true"><use href="icons.svg#i-power"></use></svg>
+          <span class="connect-label" id="connect-label">连接</span>
+        </button>
+      </div>
+
+      <div class="hero-state">
+        <strong id="conn-title">未连接</strong>
+        <span id="state-note">选择线路后，一键建立安全通道</span>
+      </div>
+
+      <a class="route-chip" href="lines.html">
+        <span class="route-flag" id="route-flag">HK</span>
+        <span class="route-info"><small>当前线路</small><b id="route-label">香港 01</b></span>
+        <span class="list-value" id="route-factor">x1</span>
+        <svg class="chev ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg>
+      </a>
+    </section>
+
+    <a class="stat-strip" href="account.html" aria-label="查看订阅">
+      <div class="stat-main">
+        <span class="kicker">SUBSCRIPTION</span>
+        <b>88.5 GB 剩余 · 3 台设备</b>
+        <span>2027-10-21 到期 · 订阅生效中</span>
+      </div>
+      <span class="stat-badge">ACTIVE</span>
+    </a>
+
+    <div class="section-head">
+      <div><span class="eyebrow">RECENT ROUTES</span><h2>最近使用</h2></div>
+      <a class="link-more" href="lines.html">全部线路 <svg aria-hidden="true"><use href="icons.svg#i-arrow"></use></svg></a>
+    </div>
+
+    <div class="plain-list">
+      <button class="list-row is-on" type="button" data-line-id="1" data-line-label="香港 01" data-line-flag="HK" data-line-factor="x1">
+        <span class="flag">HK</span>
+        <span class="list-main"><b>香港 01</b><small>默认线路 · 中继</small></span>
+        <span class="list-value">x1</span>
+        <span class="list-plus"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="list-row" type="button" data-line-id="2" data-line-label="日本 01" data-line-flag="JP" data-line-factor="x1">
+        <span class="flag">JP</span>
+        <span class="list-main"><b>日本 01</b><small>中继</small></span>
+        <span class="list-value">x1</span>
+        <span class="list-plus"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+      <button class="list-row" type="button" data-line-id="3" data-line-label="美国 01" data-line-flag="US" data-line-factor="x2">
+        <span class="flag">US</span>
+        <span class="list-main"><b>美国 01</b><small>中继 · 上游代理</small></span>
+        <span class="list-value">x2</span>
+        <span class="list-plus"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+      </button>
+    </div>
+  </main>
+
+  <nav class="tabs" aria-label="主导航">
+    <a class="tab" href="index.html" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#i-power"></use></svg><span>连接</span></a>
+    <a class="tab" href="lines.html"><svg aria-hidden="true"><use href="icons.svg#i-lines"></use></svg><span>线路</span></a>
+    <a class="tab" href="plans.html"><svg aria-hidden="true"><use href="icons.svg#i-pass"></use></svg><span>套餐</span></a>
+    <a class="tab" href="account.html"><svg aria-hidden="true"><use href="icons.svg#i-account"></use></svg><span>账户</span></a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
+</body>
+</html>

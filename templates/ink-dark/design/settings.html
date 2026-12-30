@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1827">
+  <meta name="dsh-design" content="app 390x844">
+  <title>设置 · VPN</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app no-tabs">
+  <div class="statusbar" aria-hidden="true">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3.2" width="3" height="8.8" rx="1"/><rect x="13.8" y=".4" width="3" height="11.6" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.3 4.3a9.6 9.6 0 0 1 13.4 0M3.7 6.6a6 6 0 0 1 8.6 0M6.1 9a2.6 2.6 0 0 1 3.8 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="icon-button" href="index.html" aria-label="返回"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-back"></use></svg></a>
+    <div class="topbar-title" style="flex:1"><span class="kicker">CONTROL</span><h1>设置</h1></div>
+    <span class="hero-meta" style="color:var(--muted)">v1.4.0</span>
+  </header>
+
+  <main class="page settings-page">
+    <p class="settings-intro">连接方式、分流与外观。改动立即写入壳，重启后仍保留。</p>
+
+    <section class="settings-group" aria-labelledby="protocol-label">
+      <span class="group-label" id="protocol-label">连接协议</span>
+      <div class="option-list" role="radiogroup" aria-label="连接协议">
+        <button class="option-row" type="button" role="radio" aria-checked="true" data-protocol="auto">
+          <span class="option-main"><b>自动</b><small>自动选择协议（默认）</small></span>
+          <span class="option-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" role="radio" aria-checked="false" data-protocol="udpTunnel">
+          <span class="option-main"><b>UDP 隧道</b><small>UDP 隧道模式</small></span>
+          <span class="option-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" role="radio" aria-checked="false" data-protocol="udpFast">
+          <span class="option-main"><b>UDP 极速</b><small>UDP 极速模式</small></span>
+          <span class="option-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" role="radio" aria-checked="false" data-protocol="udpStable">
+          <span class="option-main"><b>UDP 稳定</b><small>UDP 稳定模式</small></span>
+          <span class="option-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" role="radio" aria-checked="false" data-protocol="tcpFast">
+          <span class="option-main"><b>TCP 极速</b><small>TCP 极速模式</small></span>
+          <span class="option-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" role="radio" aria-checked="false" data-protocol="tcpStable">
+          <span class="option-main"><b>TCP 稳定</b><small>TCP 稳定模式</small></span>
+          <span class="option-check"><svg aria-hidden="true"><use href="icons.svg#i-check"></use></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="split-label">
+      <span class="group-label" id="split-label">分流</span>
+      <div class="option-list">
+        <button class="option-row" type="button" data-toast="区域分流：当前关闭">
+          <span class="option-main"><b>区域</b></span>
+          <span class="option-value">关</span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" data-toast="IP 规则：当前关闭">
+          <span class="option-main"><b>IP 规则</b></span>
+          <span class="option-value">关</span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" data-toast="域名规则：当前关闭">
+          <span class="option-main"><b>域名规则</b></span>
+          <span class="option-value">关</span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="theme-label">
+      <span class="group-label" id="theme-label">外观</span>
+      <div class="segmented" role="group" aria-label="主题">
+        <button type="button" data-theme-set="auto" aria-pressed="true">跟随系统</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">浅色</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">深色</button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="about-label">
+      <span class="group-label" id="about-label">应用与支持</span>
+      <div class="option-list">
+        <div class="option-row" aria-label="当前线路">
+          <span class="option-main"><b>当前线路</b><small>香港 01 · 自动</small></span>
+          <span class="option-value">HK</span>
+        </div>
+        <button class="option-row" type="button" data-toast="诊断日志会保留最近的连接与错误记录">
+          <span class="option-main"><b>诊断日志</b><small>连接与错误记录</small></span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" data-toast="帮助与客服会在系统浏览器打开">
+          <span class="option-main"><b>帮助与客服</b></span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" data-toast="服务条款会在系统浏览器打开">
+          <span class="option-main"><b>服务条款</b></span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+        <button class="option-row" type="button" data-toast="隐私政策会在系统浏览器打开">
+          <span class="option-main"><b>隐私政策</b></span>
+          <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="about"><span>VPN · 安全连接</span><span class="mono">BUILD 0216</span></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
+</body>
+</html>

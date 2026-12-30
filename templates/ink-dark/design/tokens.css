@@ -1,0 +1,141 @@
+/* VPN · 设计变量
+   纸面是底，墨色是结构，蓝是主信号，酸橙只给"在线/已连接"。
+   字体来自设计台字体库，随设计包交付；实现时按 App 平台规则接入。 */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #f1eee4;
+  --paper-2: #e6e0d2;
+  --paper-3: #d8cfbd;
+  --surface: #fbf9f3;
+  --surface-2: #eee9dc;
+  --surface-3: #e3dccd;
+
+  --ink: #0b1827;
+  --ink-2: #17344e;
+  --muted: #536173;
+  --muted-2: #8b94a0;
+
+  --line: rgba(11, 27, 43, 0.14);
+  --line-2: rgba(11, 27, 43, 0.25);
+  --grid: rgba(11, 27, 43, 0.055);
+
+  --blue: #3b82f6;
+  --blue-2: #1f55b5;
+  --on-blue: #ffffff;
+  --blue-soft: #dbe7ff;
+  --lime: #c7ee6b;
+  --lime-ink: #10200f;
+  --orange: #ff7a45;
+  --red: #bd2f37;
+  --green: #1c6b43;
+
+  --hero: #0b1827;
+  --hero-2: #102a40;
+  --hero-ink: #f4f1e8;
+  --hero-dim: rgba(244, 241, 232, 0.64);
+  --hero-line: rgba(255, 255, 255, 0.15);
+
+  --nav-bg: rgba(251, 249, 243, 0.92);
+  --nav-line: rgba(11, 27, 43, 0.12);
+
+  --font-ui: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --r-xl: 30px;
+  --r-l: 24px;
+  --r-m: 18px;
+  --r-s: 12px;
+  --gutter: 20px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #07111d;
+  --paper-2: #0b1b2c;
+  --paper-3: #10263b;
+  --surface: #0d1e30;
+  --surface-2: #12283d;
+  --surface-3: #18344d;
+
+  --ink: #f4f0e4;
+  --ink-2: #d4dde6;
+  --muted: #93a4b6;
+  --muted-2: #738497;
+
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --grid: rgba(255, 255, 255, 0.045);
+
+  --blue: #6ea6ff;
+  --blue-2: #8fb9ff;
+  --on-blue: #07111d;
+  --blue-soft: #17324f;
+  --lime: #c7ee6b;
+  --lime-ink: #10200f;
+  --orange: #ff8b5c;
+  --red: #ff7276;
+  --green: #6bcf9d;
+
+  --hero: #0f263c;
+  --hero-2: #173650;
+  --hero-ink: #f4f1e8;
+  --hero-dim: rgba(244, 241, 232, 0.64);
+  --hero-line: rgba(255, 255, 255, 0.15);
+
+  --nav-bg: rgba(7, 17, 29, 0.92);
+  --nav-line: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --paper: #07111d;
+    --paper-2: #0b1b2c;
+    --paper-3: #10263b;
+    --surface: #0d1e30;
+    --surface-2: #12283d;
+    --surface-3: #18344d;
+
+    --ink: #f4f0e4;
+    --ink-2: #d4dde6;
+    --muted: #93a4b6;
+    --muted-2: #738497;
+
+    --line: rgba(255, 255, 255, 0.12);
+    --line-2: rgba(255, 255, 255, 0.22);
+    --grid: rgba(255, 255, 255, 0.045);
+
+    --blue: #6ea6ff;
+    --blue-2: #4b8cf5;
+    --on-blue: #07111d;
+    --blue-soft: #17324f;
+    --orange: #ff8b5c;
+    --red: #ff7276;
+    --green: #6bcf9d;
+
+    --hero: #0f263c;
+    --hero-2: #173650;
+
+    --nav-bg: rgba(7, 17, 29, 0.92);
+    --nav-line: rgba(255, 255, 255, 0.1);
+  }
+}
