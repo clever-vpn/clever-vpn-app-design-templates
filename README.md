@@ -48,7 +48,7 @@ scripts/validate.mjs           清单/目录校验
 3. 运行 `node scripts/validate.mjs`。
 4. 提交 PR；由维护者合并。
 
-App Studio 通过服务端拉取本仓库的 ref（默认 `main`，生产可固定 tag）并缓存；用户不用访问 GitHub。模板数据格式见 `clever-vpn-docs` 的 `design-template-repo` 契约。
+App Studio 通过服务端拉取本仓库的 ref（默认 `main`，生产可固定 tag）并缓存；用户不用访问 GitHub。模板数据格式见 `clever-vpn-docs` 的 `shared/design-template-repo.md` 契约。
 
 ## 字体许可
 
