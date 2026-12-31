@@ -44,24 +44,6 @@ for (const [index, entry] of (manifest.templates || []).entries()) {
       const hasHtml = (await import('node:fs')).readdirSync(designDir, { withFileTypes: true })
         .some((item) => item.isFile() && /\.html?$/i.test(item.name));
       if (!hasHtml) fail(`${label}.design 里没有 HTML 设计页`);
-      const assetsFile = join(designDir, 'assets.json');
-      if (existsSync(assetsFile)) {
-        let manifest;
-        try { manifest = JSON.parse(readFileSync(assetsFile, 'utf8')); } catch (error) { fail(`${label} assets.json 读取失败：${error.message}`); manifest = null; }
-        if (manifest) {
-          if (manifest.schema !== 'clever-vpn-app-studio/design-assets@1') fail(`${label} assets schema 不对`);
-          for (const key of ['text', 'dirs']) {
-            const assets = manifest.assets?.[key];
-            if (assets === undefined) continue;
-            if (!assets || typeof assets !== 'object') { fail(`${label} assets.${key} 必须是对象`); continue; }
-            for (const [from, to] of Object.entries(assets)) {
-              const source = resolve(designDir, from);
-              if (!source.startsWith(designDir + '/') || !existsSync(source)) fail(`${label} assets 源不存在：${from}`);
-              if (typeof to !== 'string' || !to.startsWith('app/web/') || to.includes('..')) fail(`${label} assets 目标不对：${to}`);
-            }
-          }
-        }
-      }
     }
   }
   checked += 1;

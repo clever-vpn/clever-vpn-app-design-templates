@@ -78,7 +78,7 @@
         <span class="grow">帮助与客服</span>
         <span class="chev"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev"></use></svg></span>
       </button>
-      <button class="account-row danger" type="button" data-toast="退出登录前会再次确认">
+      <button class="account-row danger" type="button" data-logout>
         <span class="account-ic"><svg aria-hidden="true"><use href="icons.svg#i-logout"></use></svg></span>
         <span class="grow">退出登录</span>
       </button>
@@ -94,6 +94,8 @@
   </nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="mock-runtime.js"></script>
+<script src="session.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

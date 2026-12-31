@@ -520,3 +520,27 @@ button:focus-visible, a:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* 登录 / 欢迎：同样是设计拥有的页面，不是平台系统页。 */
+.auth-page { padding-top: 12px; }
+.auth-hero { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 28px 4px; }
+.auth-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+.auth-title { margin: 0; font-size: 38px; line-height: 1.02; letter-spacing: -.06em; }
+.auth-copy { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 300px; }
+.auth-card { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 20px; box-shadow: 0 18px 50px rgba(0,0,0,.08); }
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-field { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; }
+.auth-field input { width: 100%; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); padding: 0 12px; outline: 0; }
+.auth-field input:focus { border-color: var(--blue); }
+.auth-btn { min-height: 48px; border: 0; border-radius: 14px; background: var(--blue); color: var(--on-blue); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.auth-btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.auth-btn:disabled { opacity: .5; cursor: default; }
+.auth-msg { min-height: 22px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.auth-msg.bad { color: var(--red); }
+.auth-msg.good { color: var(--lime, var(--blue)); }
+.auth-link { color: var(--blue); font-size: 12px; text-align: center; text-decoration: none; }
+.auth-step[hidden] { display: none; }
+.auth-actions { display: flex; flex-direction: column; gap: 10px; }
+.auth-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.auth-brand svg { width: 22px; height: 22px; color: var(--blue); }

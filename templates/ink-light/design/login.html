@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <title>登录 · VPN</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app no-tabs">
+  <header class="topbar">
+    <a class="icon-button" href="welcome.html" aria-label="返回"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-back"></use></svg></a>
+    <div class="topbar-title" style="flex:1"><span class="kicker">ACCOUNT</span><h1>登录</h1></div>
+  </header>
+  <main class="page auth-page">
+    <div class="auth-card">
+      <form class="auth-form" id="loginForm" novalidate>
+        <label class="auth-field" for="email">邮箱
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <button class="auth-btn" id="sendCode" type="button">发送验证码</button>
+        <div class="auth-step" id="codeStep" hidden>
+          <label class="auth-field" for="code">验证码
+            <input id="code" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码">
+          </label>
+          <button class="auth-btn" id="verifyCode" type="button" style="margin-top:12px">登录</button>
+        </div>
+        <p class="auth-msg" id="authMsg" role="status"></p>
+        <a class="auth-link" href="welcome.html">返回欢迎页</a>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="mock-runtime.js"></script>
+<script src="session.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
