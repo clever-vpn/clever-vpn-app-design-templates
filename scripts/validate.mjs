@@ -44,6 +44,33 @@ for (const [index, entry] of (manifest.templates || []).entries()) {
       const hasHtml = (await import('node:fs')).readdirSync(designDir, { withFileTypes: true })
         .some((item) => item.isFile() && /\.html?$/i.test(item.name));
       if (!hasHtml) fail(`${label}.design 里没有 HTML 设计页`);
+      const handoffFile = join(designDir, 'handoff.json');
+      if (existsSync(handoffFile)) {
+        let handoff;
+        try { handoff = JSON.parse(readFileSync(handoffFile, 'utf8')); } catch (error) { fail(`${label} handoff.json 读取失败：${error.message}`); handoff = null; }
+        if (handoff) {
+          if (handoff.schema !== 'clever-vpn-app-studio/design-handoff@1') fail(`${label} handoff schema 不对`);
+          for (const key of ['text', 'dirs']) {
+            const assets = handoff.assets?.[key];
+            if (assets === undefined) continue;
+            if (!assets || typeof assets !== 'object') { fail(`${label} handoff.assets.${key} 必须是对象`); continue; }
+            for (const [from, to] of Object.entries(assets)) {
+              const source = resolve(designDir, from);
+              if (!source.startsWith(designDir + '/') || !existsSync(source)) fail(`${label} handoff 源不存在：${from}`);
+              if (typeof to !== 'string' || !to.startsWith('app/web/') || to.includes('..')) fail(`${label} handoff 目标不对：${to}`);
+            }
+          }
+          if (!handoff.screens || typeof handoff.screens !== 'object') fail(`${label} handoff.screens 必须是对象`);
+          else for (const [from, screen] of Object.entries(handoff.screens)) {
+            const source = resolve(designDir, from);
+            if (!source.startsWith(designDir + '/') || !existsSync(source)) fail(`${label} handoff 页面不存在：${from}`);
+            for (const field of ['base', 'target']) {
+              const val = screen?.[field];
+              if (typeof val !== 'string' || !val.startsWith('app/web/') || val.includes('..')) fail(`${label} handoff.${from}.${field} 不对`);
+            }
+          }
+        }
+      }
     }
   }
   checked += 1;

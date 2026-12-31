@@ -25,12 +25,14 @@ scripts/validate.mjs           清单/目录校验
 | `design` | 设计源目录，必须在 `templates/` 下 |
 | `preview` | 预览图路径 |
 
+模板设计目录中的 `handoff.json` 是**可选的移植清单**：声明 CSS/图标/字体的确定性复制、目标页与基础 App 页面的对应。它不含实现代码，也不执行模板脚本；App Studio 在生成前按它把基础运行时脚本注入页面。没有该文件时仍走普通的设计生成流程。
+
 ## 当前模板
 
 - **Ink Dashboard**：纸面墨色 + 信号蓝，连接状态放在第一屏。
 - **Ink Night**：同一设计的深色版本。
 
-每个模板包含设计源内的 5 屏：连接 / 线路 / 套餐 / 账户 / 设置，以及 `tokens.css`、`app.css`、`icons.svg`、`ui.js`、字体和设计设置。
+每个模板包含设计源内的 5 屏：连接 / 线路 / 套餐 / 账户 / 设置，以及 `tokens.css`、`app.css`、`icons.svg`、`ui.js`、字体、设计设置和 `handoff.json` 移植清单。
 
 ## 官方模板规则
 

@@ -1,0 +1,35 @@
+{
+  "schema": "clever-vpn-app-studio/design-handoff@1",
+  "assets": {
+    "text": {
+      "tokens.css": "app/web/tokens.css",
+      "app.css": "app/web/design.css",
+      "icons.svg": "app/web/icons.svg"
+    },
+    "dirs": {
+      "fonts/": "app/web/fonts/"
+    }
+  },
+  "screens": {
+    "index.html": {
+      "base": "app/web/index.html",
+      "target": "app/web/index.html"
+    },
+    "lines.html": {
+      "base": "app/web/lines.html",
+      "target": "app/web/lines.html"
+    },
+    "plans.html": {
+      "base": "app/web/plans.html",
+      "target": "app/web/plans.html"
+    },
+    "account.html": {
+      "base": "app/web/account.html",
+      "target": "app/web/account.html"
+    },
+    "settings.html": {
+      "base": "app/web/settings.html",
+      "target": "app/web/settings.html"
+    }
+  }
+}

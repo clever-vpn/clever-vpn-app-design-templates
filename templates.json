@@ -3,7 +3,7 @@
   "templates": [
     {
       "id": "ink-light",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Ink Dashboard",
       "description": "纸面墨色与信号蓝：把连接状态、当前线路和订阅摘要放在第一屏的 VPN 应用设计。",
       "tags": ["浅色", "仪表盘", "连接优先"],
@@ -12,7 +12,7 @@
     },
     {
       "id": "ink-dark",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Ink Night",
       "description": "同一套墨色仪表盘的深色版本，适合夜间、低光和高对比场景。",
       "tags": ["深色", "仪表盘", "连接优先"],
