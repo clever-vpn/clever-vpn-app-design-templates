@@ -1,0 +1,13 @@
+{
+  "schema": "clever-vpn-app-studio/design-assets@1",
+  "assets": {
+    "text": {
+      "tokens.css": "app/web/tokens.css",
+      "app.css": "app/web/design.css",
+      "icons.svg": "app/web/icons.svg"
+    },
+    "dirs": {
+      "fonts/": "app/web/fonts/"
+    }
+  }
+}
